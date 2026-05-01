@@ -1,54 +1,54 @@
-# one-piece-wanted-poster
+# Wanted Poster Studio
 
-[![Python](https://img.shields.io/pypi/pyversions/one-piece-wanted-poster)](https://img.shields.io/pypi/pyversions/one-piece-wanted-poster)
-[![Pypi](https://img.shields.io/pypi/v/one-piece-wanted-poster)](https://pypi.org/project/one-piece-wanted-poster/)
-[![LOC](https://sloc.xyz/github/nickelza/one-piece-wanted-poster/?category=code)](https://github.com/nickelza/one-piece-wanted-poster/)
-[![Downloads](https://static.pepy.tech/personalized-badge/one-piece-wanted-poster?period=month&units=international_system&left_color=grey&right_color=brightgreen&left_text=PyPI%20downloads/month)](https://pepy.tech/project/one-piece-wanted-poster)
-[![Downloads](https://static.pepy.tech/personalized-badge/one-piece-wanted-poster?period=total&units=international_system&left_color=grey&right_color=brightgreen&left_text=Downloads)](https://pepy.tech/project/one-piece-wanted-poster)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/nickelza/one-piece-wanted-poster/blob/master/LICENSE)
-[![Forks](https://img.shields.io/github/forks/nickelza/one-piece-wanted-poster.svg)](https://github.com/nickelza/one-piece-wanted-poster/network)
-[![Issues](https://img.shields.io/github/issues/nickelza/one-piece-wanted-poster.svg)](https://github.com/nickelza/one-piece-wanted-poster/issues)
-[![Project Status](http://www.repostatus.org/badges/latest/active.svg)](http://www.repostatus.org/#active)
+A clean, minimal, Vite + React web app to generate One Piece-style wanted posters in your browser. Deployable to Vercel out of the box.
 
----------
+The original Python poster-generation logic (`src/wantedposter/wantedposter.py`) was ported 1:1 to a JavaScript Canvas implementation, so the poster itself looks identical to the original — same template, same fonts (PlayfairDisplay-Bold for the name, Lilly for the bounty), same layout constants, same kerning rules.
 
-### Install one-piece-wanted-poster from PyPi.
+## Run locally
+
 ```bash
-pip install one-piece-wanted-poster
+npm install
+npm run dev
 ```
 
-#### Example
+Open http://localhost:5173.
 
-```
-import os
-from wantedposter.wantedposter import WantedPoster
-from PIL import Image
+## Build
 
-
-def main():
-    # Set "Luffy" as first name and "D. Monkey" as last name
-    first_name = 'Luffy'
-    last_name = 'Monkey D.'
-
-    # Set bounty amount to 3.000.000.000
-    bounty_amount = 3_000_000_000
-
-    # Create WantedPoster object
-    wanted_poster = WantedPoster(None, first_name, last_name, bounty_amount)
-
-    # Generate poster
-    path = wanted_poster.generate()
-
-    # Show image
-    Image.open(path).show()
-
-
-if __name__ == '__main__':
-    main()
+```bash
+npm run build      # outputs to dist/
+npm run preview    # local preview of the prod build
 ```
 
-### Credits
+## Deploy to Vercel
 
-[AlleCosti95](https://github.com/allecosti95?tab=repositories)
+This repo includes a `vercel.json` with framework set to Vite. Either:
 
-Thanks to ClayStage for providing the original [template](https://claystage.com/one-piece-wanted-poster-template).
+- Push to GitHub and import the repo into Vercel — it will autodetect.
+- Or use the CLI: `npx vercel` (and `npx vercel --prod` for production).
+
+`Build Command`: `npm run build` · `Output Directory`: `dist`
+
+## Project layout
+
+```
+.
+├── index.html                 # Vite entry
+├── vite.config.js
+├── vercel.json
+├── public/
+│   ├── favicon.svg
+│   └── assets/
+│       ├── fonts/             # PlayfairDisplay-Bold.ttf, Lilly__.ttf
+│       └── images/            # template.png, textures, stamps, effects
+└── src-react/
+    ├── main.jsx
+    ├── App.jsx
+    ├── components/Icons.jsx   # inline SVG icon set (no emojis)
+    ├── lib/wantedPoster.js    # JS port of the Python generator
+    └── styles/global.css
+```
+
+## Credits
+
+Poster template courtesy of [ClayStage](https://claystage.com/one-piece-wanted-poster-template). Original Python library: [`one-piece-wanted-poster`](https://pypi.org/project/one-piece-wanted-poster/).
